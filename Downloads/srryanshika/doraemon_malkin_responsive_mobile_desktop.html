@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+/>
+
+<title>Sorry Malkin ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    background:
+        radial-gradient(circle at 50% 40%, #17233a 0%, #090d16 45%, #05070c 100%);
+    color:white;
+    font-family:"Segoe UI",Arial,sans-serif;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg-stars{
+    position:fixed;
+    inset:0;
+
+    background-image:
+        radial-gradient(circle,rgba(255,255,255,.16) 1px,transparent 1px);
+
+    background-size:38px 38px;
+
+    animation:starsMove 12s linear infinite;
+
+    pointer-events:none;
+}
+
+@keyframes starsMove{
+
+    from{
+        background-position:0 0;
+    }
+
+    to{
+        background-position:80px 80px;
+    }
+}
+
+/* =========================
+   CANVAS
+========================= */
+
+#mainCanvas{
+    position:fixed;
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    z-index:1;
+    display:block;
+
+    pointer-events:none;
+}
+
+/* =========================
+   BIG APOLOGY BOARD
+========================= */
+
+.card-container{
+    position:fixed;
+
+    left:50%;
+    top:55%;
+
+    width:min(900px,94vw);
+    max-height:88dvh;
+
+    transform:
+        translate(-50%,-50%)
+        scale(.1);
+
+    opacity:0;
+
+    z-index:10;
+
+    transition:
+        top .9s cubic-bezier(.18,.89,.32,1.28),
+        transform .9s cubic-bezier(.18,.89,.32,1.28),
+        opacity .6s;
+}
+
+.card-container.visible{
+    top:46%;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    opacity:1;
+}
+
+.card-face{
+    position:relative;
+
+    width:100%;
+    max-height:88dvh;
+
+    padding:28px 48px 25px;
+
+    border-radius:30px;
+
+    border:5px solid #00a2e8;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f3fbff
+        );
+
+    box-shadow:
+        0 20px 60px rgba(0,162,232,.35),
+        0 0 50px rgba(0,162,232,.2);
+
+    color:#222;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:flex-start;
+
+    text-align:center;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    scrollbar-width:thin;
+    scrollbar-color:#00a2e8 transparent;
+}
+
+.card-face::-webkit-scrollbar{
+    width:6px;
+}
+
+.card-face::-webkit-scrollbar-thumb{
+    background:#00a2e8;
+    border-radius:20px;
+}
+
+/* Board shine */
+
+.card-face::before{
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+    height:800px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.75),
+            transparent
+        );
+
+    transform:rotate(30deg);
+
+    left:-300px;
+    top:-100px;
+
+    pointer-events:none;
+
+    animation:boardShine 5s infinite;
+}
+
+@keyframes boardShine{
+
+    0%{
+        left:-300px;
+    }
+
+    35%,
+    100%{
+        left:1100px;
+    }
+}
+
+.card-face h2{
+    position:relative;
+
+    z-index:2;
+
+    flex-shrink:0;
+
+    font-size:
+        clamp(28px,3.5vw,43px);
+
+    color:#ff3366;
+
+    margin-bottom:15px;
+
+    font-weight:900;
+
+    animation:
+        titleBounce
+        1.5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes titleBounce{
+
+    0%,
+    100%{
+        transform:
+            translateY(0)
+            rotate(-1deg);
+    }
+
+    50%{
+        transform:
+            translateY(-6px)
+            rotate(1deg);
+    }
+}
+
+/* =========================
+   LONG MESSAGE
+========================= */
+
+.apology-message{
+    position:relative;
+
+    z-index:2;
+
+    width:100%;
+    max-width:760px;
+
+    flex-shrink:0;
+
+    font-size:
+        clamp(14px,1.35vw,17.5px);
+
+    line-height:1.48;
+
+    color:#3d3d3d;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+}
+
+.apology-message .highlight{
+    color:#ff3366;
+    font-weight:900;
+}
+
+.apology-message .farz{
+    display:inline-block;
+
+    color:#008cc9;
+
+    font-weight:900;
+}
+
+.apology-message .last-line{
+    display:inline-block;
+
+    margin-top:3px;
+
+    color:#ff3366;
+
+    font-weight:900;
+
+    font-size:1.08em;
+}
+
+.apology-message .laddoo{
+    display:inline-block;
+
+    margin-top:6px;
+
+    padding:5px 15px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffca28,
+            #ff9800
+        );
+
+    color:#442000;
+
+    font-weight:900;
+
+    box-shadow:
+        0 5px 15px
+        rgba(255,152,0,.25);
+
+    animation:laddooPulse 1.3s infinite;
+}
+
+@keyframes laddooPulse{
+
+    50%{
+        transform:scale(1.06);
+    }
+}
+
+/* =========================
+   BOARD DECORATIONS
+========================= */
+
+.board-decoration{
+    position:absolute;
+
+    pointer-events:none;
+
+    user-select:none;
+}
+
+.cat-left{
+    left:20px;
+    bottom:15px;
+
+    font-size:42px;
+
+    animation:
+        catDance
+        1.7s
+        infinite;
+}
+
+.cat-right{
+    right:20px;
+    bottom:15px;
+
+    font-size:42px;
+
+    animation:
+        catDance
+        1.7s
+        .5s
+        infinite;
+}
+
+.heart-one{
+    left:6%;
+    top:10%;
+
+    font-size:26px;
+
+    animation:
+        heartFloat
+        2s
+        infinite;
+}
+
+.heart-two{
+    right:6%;
+    top:10%;
+
+    font-size:26px;
+
+    animation:
+        heartFloat
+        2s
+        .6s
+        infinite;
+}
+
+@keyframes catDance{
+
+    0%,
+    100%{
+        transform:
+            translateY(0)
+            rotate(-7deg);
+    }
+
+    50%{
+        transform:
+            translateY(-12px)
+            rotate(7deg);
+    }
+}
+
+@keyframes heartFloat{
+
+    0%,
+    100%{
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    50%{
+        transform:
+            translateY(-15px)
+            scale(1.25);
+    }
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-group{
+    position:relative;
+
+    z-index:5;
+
+    flex-shrink:0;
+
+    width:100%;
+    min-height:58px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:20px;
+}
+
+.btn{
+    border:0;
+
+    border-radius:40px;
+
+    padding:14px 34px;
+
+    min-height:50px;
+
+    font-size:17px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+}
+
+.btn-yes{
+    background:
+        linear-gradient(
+            135deg,
+            #00e676,
+            #00c853
+        );
+
+    color:#06130a;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,230,118,.35);
+}
+
+.btn-yes:hover{
+    transform:
+        translateY(-3px)
+        scale(1.08);
+
+    box-shadow:
+        0 12px 35px
+        rgba(0,230,118,.5);
+}
+
+.btn-no{
+    position:fixed;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff1744,
+            #ff4569
+        );
+
+    color:white;
+
+    z-index:50;
+
+    box-shadow:
+        0 8px 25px
+        rgba(255,23,68,.4);
+
+    transition:
+        left .14s ease,
+        top .14s ease,
+        transform .14s;
+}
+
+/* =========================
+   FINAL OVERLAY
+========================= */
+
+#successOverlay{
+    position:fixed;
+
+    inset:0;
+
+    z-index:100;
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    opacity:0;
+
+    overflow:hidden;
+
+    padding:
+        max(12px,env(safe-area-inset-top))
+        max(12px,env(safe-area-inset-right))
+        max(12px,env(safe-area-inset-bottom))
+        max(12px,env(safe-area-inset-left));
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255,51,102,.18),
+            rgba(5,8,15,.96) 60%
+        );
+
+    backdrop-filter:blur(10px);
+
+    transition:opacity 1s;
+}
+
+.final-scene{
+    width:min(900px,96vw);
+
+    max-height:96vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+/* =========================
+   MALKIN SCENE
+========================= */
+
+.blessing-scene{
+    position:relative;
+
+    width:min(720px,94vw);
+
+    height:350px;
+
+    border-radius:35px;
+
+    border:2px solid
+        rgba(255,117,160,.55);
+
+    background:
+        radial-gradient(
+            circle at 50% 110%,
+            rgba(255,105,180,.3),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.08),
+            rgba(255,51,102,.04)
+        );
+
+    box-shadow:
+        0 0 60px
+        rgba(255,51,102,.25),
+        inset 0 0 40px
+        rgba(255,255,255,.04);
+
+    animation:
+        sceneEnter
+        .9s
+        ease-out;
+}
+
+@keyframes sceneEnter{
+
+    from{
+        opacity:0;
+
+        transform:
+            translateY(40px)
+            scale(.85);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* =========================
+   GIRL
+========================= */
+
+.girl{
+    position:absolute;
+
+    left:27%;
+
+    bottom:38px;
+
+    width:120px;
+
+    height:235px;
+
+    animation:
+        girlFloat
+        2s
+        ease-in-out
+        infinite;
+}
+
+@keyframes girlFloat{
+
+    50%{
+        transform:
+            translateY(-5px);
+    }
+}
+
+.girl-head{
+    position:absolute;
+
+    width:58px;
+    height:62px;
+
+    left:31px;
+
+    border-radius:50%;
+
+    background:#f2c3a0;
+
+    border:3px solid #21171b;
+
+    z-index:3;
+}
+
+.girl-hair{
+    position:absolute;
+
+    width:74px;
+    height:47px;
+
+    left:-10px;
+    top:-13px;
+
+    border-radius:
+        50% 50% 35% 35%;
+
+    background:#302020;
+
+    z-index:-1;
+}
+
+.girl-body{
+    position:absolute;
+
+    left:20px;
+    top:53px;
+
+    width:80px;
+    height:150px;
+
+    border-radius:
+        35px 35px 18px 18px;
+
+    background:
+        linear-gradient(
+            #ff75a0,
+            #ff3f79
+        );
+
+    border:3px solid #21171b;
+}
+
+.girl-arm{
+    position:absolute;
+
+    left:84px;
+    top:77px;
+
+    width:105px;
+    height:23px;
+
+    border-radius:20px;
+
+    background:#ff75a0;
+
+    border:3px solid #21171b;
+
+    transform:
+        rotate(14deg);
+
+    transform-origin:left;
+}
+
+.blessing{
+    position:absolute;
+
+    left:170px;
+    top:90px;
+
+    font-size:30px;
+
+    animation:
+        blessingGlow
+        .8s
+        infinite
+        alternate;
+}
+
+@keyframes blessingGlow{
+
+    to{
+        transform:
+            scale(1.35)
+            rotate(10deg);
+
+        filter:
+            drop-shadow(
+                0 0 12px #ffd700
+            );
+    }
+}
+
+/* Crown */
+
+.crown{
+    position:absolute;
+
+    left:30%;
+    top:12px;
+
+    font-size:43px;
+
+    color:#ffd700;
+
+    filter:
+        drop-shadow(
+            0 0 12px #ff3366
+        );
+
+    animation:
+        crownMove
+        1.5s
+        infinite;
+}
+
+@keyframes crownMove{
+
+    50%{
+        transform:
+            translateY(-9px)
+            rotate(6deg);
+    }
+}
+
+/* =========================
+   BOY KNEELING
+========================= */
+
+.boy{
+    position:absolute;
+
+    left:53%;
+
+    bottom:30px;
+
+    width:145px;
+
+    height:155px;
+
+    animation:
+        kneeling
+        1.5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes kneeling{
+
+    50%{
+        transform:
+            translateY(6px)
+            rotate(2deg);
+    }
+}
+
+.boy-head{
+    position:absolute;
+
+    left:40px;
+    top:0;
+
+    width:56px;
+    height:58px;
+
+    border-radius:50%;
+
+    background:#d9aa87;
+
+    border:3px solid #111;
+}
+
+.boy-head::before{
+    content:"";
+
+    position:absolute;
+
+    left:-4px;
+    top:-7px;
+
+    width:63px;
+    height:28px;
+
+    border-radius:
+        60% 60% 25% 25%;
+
+    background:#111;
+}
+
+.boy-body{
+    position:absolute;
+
+    left:20px;
+    top:50px;
+
+    width:105px;
+    height:88px;
+
+    border-radius:
+        30px 30px 20px 20px;
+
+    background:
+        linear-gradient(
+            #20232d,
+            #0e1015
+        );
+
+    border:3px solid #050505;
+
+    transform:
+        rotate(7deg);
+}
+
+.hands{
+    position:absolute;
+
+    left:0;
+    top:50px;
+
+    font-size:40px;
+
+    z-index:4;
+}
+
+/* =========================
+   SPEECH
+========================= */
+
+.speech{
+    position:absolute;
+
+    right:7%;
+    top:40px;
+
+    padding:14px 23px;
+
+    border-radius:30px;
+
+    border:3px solid #ff75a0;
+
+    background:
+        rgba(7,10,17,.85);
+
+    font-size:20px;
+
+    font-weight:900;
+
+    line-height:1.2;
+
+    box-shadow:
+        0 0 25px
+        rgba(255,117,160,.4);
+
+    animation:
+        speechPulse
+        1.3s
+        infinite;
+}
+
+@keyframes speechPulse{
+
+    50%{
+        transform:scale(1.06);
+
+        box-shadow:
+            0 0 40px
+            rgba(255,117,160,.65);
+    }
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.float-heart{
+    position:absolute;
+
+    font-size:25px;
+
+    animation:
+        floatHeart
+        2.5s
+        infinite;
+}
+
+.fh1{
+    left:10%;
+    bottom:40px;
+}
+
+.fh2{
+    right:27%;
+    bottom:50px;
+
+    animation-delay:.6s;
+}
+
+.fh3{
+    right:10%;
+    bottom:100px;
+
+    animation-delay:1s;
+}
+
+@keyframes floatHeart{
+
+    50%{
+        transform:
+            translateY(-30px)
+            scale(1.25);
+
+        opacity:.65;
+    }
+}
+
+/* =========================
+   FINAL TEXT
+========================= */
+
+.role-badge{
+    margin-top:-18px;
+
+    z-index:4;
+
+    padding:8px 22px;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff1744,
+            #ff4f87
+        );
+
+    font-size:15px;
+
+    font-weight:800;
+
+    box-shadow:
+        0 6px 20px
+        rgba(255,23,68,.35);
+}
+
+.final-quote{
+    margin-top:15px;
+
+    font-size:
+        clamp(26px,4vw,40px);
+
+    font-weight:900;
+
+    color:#ffd700;
+
+    text-shadow:
+        0 0 18px
+        rgba(255,215,0,.6);
+}
+
+.sub-quote{
+    margin-top:8px;
+
+    font-size:
+        clamp(14px,2vw,19px);
+
+    color:#e7e7e7;
+}
+
+.jai-line{
+    margin-top:12px;
+
+    font-size:
+        clamp(18px,2.5vw,28px);
+
+    font-weight:900;
+
+    letter-spacing:2px;
+
+    color:#ff75a0;
+
+    text-shadow:
+        0 0 15px
+        rgba(255,117,160,.6);
+
+    animation:
+        jaiPulse
+        1s
+        infinite;
+}
+
+@keyframes jaiPulse{
+
+    50%{
+        transform:scale(1.08);
+    }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:820px){
+
+    .card-container{
+        width:
+            calc(100vw - 24px);
+
+        max-height:88dvh;
+    }
+
+    .card-container.visible{
+        top:47%;
+    }
+
+    .card-face{
+        max-height:88dvh;
+
+        padding:
+            25px 27px 20px;
+    }
+
+    .apology-message{
+        font-size:14.5px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+    .card-container{
+        width:
+            calc(100vw - 12px);
+
+        max-height:91dvh;
+    }
+
+    .card-container.visible{
+        top:49%;
+    }
+
+    .card-face{
+        max-height:91dvh;
+
+        padding:
+            18px 15px 14px;
+
+        border-width:4px;
+
+        border-radius:23px;
+    }
+
+    .card-face h2{
+        font-size:
+            clamp(23px,6.8vw,30px);
+
+        margin-bottom:9px;
+    }
+
+    .apology-message{
+        font-size:
+            clamp(
+                11.8px,
+                3.25vw,
+                14px
+            );
+
+        line-height:1.36;
+
+        margin-bottom:11px;
+    }
+
+    .apology-message .laddoo{
+        padding:4px 12px;
+
+        margin-top:4px;
+    }
+
+    .btn-group{
+        min-height:48px;
+    }
+
+    .btn{
+        padding:10px 20px;
+
+        min-height:43px;
+
+        font-size:14px;
+    }
+
+    .cat-left,
+    .cat-right{
+        font-size:25px;
+    }
+
+    .heart-one,
+    .heart-two{
+        font-size:19px;
+    }
+
+    .blessing-scene{
+        height:285px;
+
+        border-radius:25px;
+    }
+
+    .girl{
+        left:10%;
+
+        bottom:22px;
+
+        transform:
+            scale(.72);
+
+        transform-origin:
+            bottom center;
+    }
+
+    .boy{
+        left:47%;
+
+        bottom:20px;
+
+        transform:
+            scale(.72);
+
+        transform-origin:
+            bottom center;
+    }
+
+    .crown{
+        left:19%;
+
+        font-size:34px;
+    }
+
+    .speech{
+        right:3%;
+        top:22px;
+
+        font-size:13px;
+
+        padding:9px 12px;
+
+        border-width:2px;
+    }
+
+    .role-badge{
+        font-size:13px;
+
+        padding:7px 15px;
+    }
+
+    .final-quote{
+        margin-top:10px;
+
+        font-size:
+            clamp(24px,7vw,31px);
+    }
+
+    .sub-quote{
+        width:95%;
+
+        line-height:1.35;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:390px){
+
+    .card-container{
+        width:
+            calc(100vw - 8px);
+
+        max-height:93dvh;
+    }
+
+    .card-container.visible{
+        top:50%;
+    }
+
+    .card-face{
+        max-height:93dvh;
+
+        padding:
+            15px 10px 12px;
+    }
+
+    .card-face h2{
+        font-size:22px;
+
+        margin-bottom:7px;
+    }
+
+    .apology-message{
+        font-size:11.2px;
+
+        line-height:1.31;
+
+        margin-bottom:8px;
+    }
+
+    .btn-group{
+        min-height:43px;
+    }
+
+    .btn{
+        min-height:39px;
+
+        padding:8px 17px;
+
+        font-size:13px;
+    }
+
+    .blessing-scene{
+        height:255px;
+    }
+
+    .girl{
+        left:5%;
+
+        transform:
+            scale(.62);
+    }
+
+    .boy{
+        left:43%;
+
+        transform:
+            scale(.62);
+    }
+
+    .crown{
+        left:15%;
+    }
+
+    .speech{
+        right:2%;
+
+        font-size:11px;
+    }
+}
+
+/* =========================
+   LANDSCAPE MOBILE
+========================= */
+
+@media(max-height:520px)
+and (orientation:landscape){
+
+    .card-container{
+        width:min(900px,94vw);
+
+        max-height:95dvh;
+    }
+
+    .card-container.visible{
+        top:50%;
+    }
+
+    .card-face{
+        max-height:95dvh;
+
+        padding:
+            11px 30px 9px;
+    }
+
+    .card-face h2{
+        font-size:21px;
+
+        margin-bottom:5px;
+    }
+
+    .apology-message{
+        font-size:10.5px;
+
+        line-height:1.23;
+
+        margin-bottom:5px;
+    }
+
+    .apology-message .laddoo{
+        padding:2px 10px;
+
+        margin-top:2px;
+    }
+
+    .btn-group{
+        min-height:37px;
+    }
+
+    .btn{
+        min-height:34px;
+
+        padding:6px 17px;
+
+        font-size:12px;
+    }
+
+    .blessing-scene{
+        height:85vh;
+
+        max-height:350px;
+    }
+}
+
+/* Reduced motion */
+
+@media(
+    prefers-reduced-motion:reduce
+){
+
+    *{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-stars"></div>
+
+<canvas id="mainCanvas"></canvas>
+
+<!-- =====================
+     SORRY BOARD
+===================== -->
+
+<div
+    class="card-container"
+    id="cardContainer"
+>
+
+    <div class="card-face">
+
+        <span class="board-decoration cat-left">
+            🐱
+        </span>
+
+        <span class="board-decoration cat-right">
+            🐱
+        </span>
+
+        <span class="board-decoration heart-one">
+            💗
+        </span>
+
+        <span class="board-decoration heart-two">
+            ✨
+        </span>
+
+        <h2>
+            I AM SO SORRY! 🥺
+        </h2>
+
+        <!-- YOUR NEW MESSAGE -->
+
+        <div class="apology-message">
+
+            Yrr Anshika, I know you kept on asking me ki
+            <span class="highlight">
+                "tu class aaya hai?"
+            </span>
+            and it was my duty to call you.
+            <br><br>
+
+            As you have taught me how to be a
+            <span class="highlight">
+                gentleman
+            </span>
+            — from opening doors to taking bags —
+            I have learned a lot.
+            But this time it was my mistake.
+            <br><br>
+
+            I know you were not asking me to tell sorry,
+            but it was my
+            <span class="farz">
+                farz, not just a duty.
+            </span>
+
+            And I'm really sorry.
+            <br><br>
+
+            It actually hurt me ki tune nahi bola
+            <span class="highlight">
+                "sorry bolna"
+            </span>,
+            because you are a
+            <span class="highlight">
+                very important person to me.
+            </span>
+            <br><br>
+
+            And you are the only person in my contact list
+            jiske naam ke saath
+            <span class="highlight">
+                evil eye sign 🧿
+            </span>
+            hai.
+            <br><br>
+
+            <span class="last-line">
+                Baaki maaf kar do yrr... 🥺
+            </span>
+
+            <br>
+
+            <span class="laddoo">
+                Motichoor ke Laddoo ❤️
+            </span>
+
+        </div>
+
+        <div class="btn-group">
+
+            <button
+                class="btn btn-yes"
+                id="yesBtn"
+            >
+                YES 💕
+            </button>
+
+            <button
+                class="btn btn-no"
+                id="noBtn"
+            >
+                NO 😜
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================
+     FINAL SCREEN
+===================== -->
+
+<div id="successOverlay">
+
+    <div class="final-scene">
+
+        <div class="blessing-scene">
+
+            <div class="crown">
+                👑
+            </div>
+
+            <!-- Girl -->
+
+            <div class="girl">
+
+                <div class="girl-head">
+
+                    <div class="girl-hair"></div>
+
+                </div>
+
+                <div class="girl-body"></div>
+
+                <div class="girl-arm"></div>
+
+                <div class="blessing">
+                    ✨
+                </div>
+
+            </div>
+
+            <!-- Boy -->
+
+            <div class="boy">
+
+                <div class="boy-head"></div>
+
+                <div class="boy-body"></div>
+
+                <div class="hands">
+                    🙏
+                </div>
+
+            </div>
+
+            <div class="speech">
+
+                JAI HO
+                <br>
+
+                <strong>
+                    MALKIN!
+                </strong>
+
+                💗
+
+            </div>
+
+            <div class="float-heart fh1">
+                💗
+            </div>
+
+            <div class="float-heart fh2">
+                ✨
+            </div>
+
+            <div class="float-heart fh3">
+                💖
+            </div>
+
+        </div>
+
+        <div class="role-badge">
+            👑 Malkin & Servant 🙇‍♂️
+        </div>
+
+        <div class="final-quote">
+            Thank you Malkin! ❤️
+        </div>
+
+        <div class="sub-quote">
+            Aapne maaf kar diya,
+            ab saara gussa khatam! ✨
+        </div>
+
+        <div class="jai-line">
+            JAI HO MALKIN! 🙏
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   CANVAS
+========================= */
+
+const canvas =
+    document.getElementById("mainCanvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+let width =
+    window.innerWidth;
+
+let height =
+    window.innerHeight;
+
+let centerPos =
+    width / 2;
+
+let centerY =
+    height / 2 + 100;
+
+let dpr = 1;
+
+/* =========================
+   RESPONSIVE CANVAS
+========================= */
+
+function resize(){
+
+    width =
+        window.innerWidth;
+
+    height =
+        window.innerHeight;
+
+    dpr =
+        Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+    canvas.width =
+        Math.round(
+            width * dpr
+        );
+
+    canvas.height =
+        Math.round(
+            height * dpr
+        );
+
+    canvas.style.width =
+        width + "px";
+
+    canvas.style.height =
+        height + "px";
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+    );
+
+    centerPos =
+        width / 2;
+
+    centerY =
+        Math.min(
+            height - 45,
+            height / 2 +
+            Math.min(
+                120,
+                height * .17
+            )
+        );
+}
+
+resize();
+
+window.addEventListener(
+    "resize",
+    resize
+);
+
+window.addEventListener(
+    "orientationchange",
+    () => {
+
+        setTimeout(
+            resize,
+            150
+        );
+
+    }
+);
+
+/* =========================
+   STATES
+========================= */
+
+let state =
+    "WALKING";
+
+let dX =
+    -120;
+
+let doramiX =
+    width + 120;
+
+let walkFrame = 0;
+let waveFrame = 0;
+let pocketFrame = 0;
+
+let fireworkTimer = 0;
+let bhangraTimer = 0;
+
+/* =========================
+   DRAW HELPERS
+========================= */
+
+function drawCircle(
+    x,
+    y,
+    radius,
+    fill,
+    stroke = "#000"
+){
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x,
+        y,
+        radius,
+        0,
+        Math.PI * 2
+    );
+
+    if(fill){
+
+        ctx.fillStyle =
+            fill;
+
+        ctx.fill();
+    }
+
+    if(stroke){
+
+        ctx.strokeStyle =
+            stroke;
+
+        ctx.lineWidth =
+            2.5;
+
+        ctx.stroke();
+    }
+}
+
+function drawEllipse(
+    x,
+    y,
+    rx,
+    ry,
+    rotation,
+    fill,
+    stroke = "#000"
+){
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        x,
+        y,
+        rx,
+        ry,
+        rotation,
+        0,
+        Math.PI * 2
+    );
+
+    if(fill){
+
+        ctx.fillStyle =
+            fill;
+
+        ctx.fill();
+    }
+
+    if(stroke){
+
+        ctx.strokeStyle =
+            stroke;
+
+        ctx.lineWidth =
+            2.5;
+
+        ctx.stroke();
+    }
+}
+
+/* =========================
+   DORAEMON
+========================= */
+
+function drawDoraemon(
+    x,
+    y,
+    legOffset = 0,
+    wave = false,
+    pocket = false,
+    armsUp = false
+){
+
+    const bob =
+        Math.sin(
+            performance.now() / 250
+        ) * 3;
+
+    ctx.save();
+
+    ctx.translate(
+        x,
+        y + bob
+    );
+
+    /* Body */
+
+    drawCircle(
+        0,
+        -20,
+        48,
+        "#0096cc"
+    );
+
+    drawEllipse(
+        0,
+        -15,
+        38,
+        34,
+        0,
+        "#fff"
+    );
+
+    /* Pocket */
+
+    ctx.beginPath();
+
+    ctx.arc(
+        0,
+        -12,
+        22,
+        0,
+        Math.PI
+    );
+
+    ctx.fillStyle =
+        "#fff";
+
+    ctx.fill();
+
+    ctx.strokeStyle =
+        "#000";
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        -22,
+        -12
+    );
+
+    ctx.lineTo(
+        22,
+        -12
+    );
+
+    ctx.stroke();
+
+    /* Feet */
+
+    drawEllipse(
+        -22 + legOffset,
+        28,
+        18,
+        10,
+        0,
+        "#fff"
+    );
+
+    drawEllipse(
+        22 - legOffset,
+        28,
+        18,
+        10,
+        0,
+        "#fff"
+    );
+
+    /* LEFT ARM */
+
+    if(pocket){
+
+        drawEllipse(
+            -18,
+            -15,
+            8,
+            18,
+            -.6,
+            "#0096cc"
+        );
+
+        drawCircle(
+            -8,
+            -12,
+            10,
+            "#fff"
+        );
+    }
+
+    else if(armsUp){
+
+        drawEllipse(
+            -42,
+            -42,
+            8,
+            23,
+            -.8,
+            "#0096cc"
+        );
+
+        drawCircle(
+            -53,
+            -57,
+            10,
+            "#fff"
+        );
+    }
+
+    else{
+
+        drawEllipse(
+            -45,
+            -20,
+            8,
+            20,
+            .4,
+            "#0096cc"
+        );
+
+        drawCircle(
+            -52,
+            -10,
+            10,
+            "#fff"
+        );
+    }
+
+    /* RIGHT ARM */
+
+    if(wave){
+
+        const angle =
+            Math.sin(
+                waveFrame
+            ) * .5 - .8;
+
+        drawEllipse(
+            45,
+            -45,
+            8,
+            22,
+            angle,
+            "#0096cc"
+        );
+
+        drawCircle(
+            55,
+            -60 +
+            Math.sin(waveFrame) * 8,
+            10,
+            "#fff"
+        );
+    }
+
+    else if(armsUp){
+
+        drawEllipse(
+            42,
+            -42,
+            8,
+            23,
+            .8,
+            "#0096cc"
+        );
+
+        drawCircle(
+            53,
+            -57,
+            10,
+            "#fff"
+        );
+    }
+
+    else{
+
+        drawEllipse(
+            45,
+            -20,
+            8,
+            20,
+            -.4,
+            "#0096cc"
+        );
+
+        drawCircle(
+            52,
+            -10,
+            10,
+            "#fff"
+        );
+    }
+
+    /* HEAD */
+
+    drawCircle(
+        0,
+        -85,
+        52,
+        "#0096cc"
+    );
+
+    drawEllipse(
+        0,
+        -75,
+        44,
+        38,
+        0,
+        "#fff"
+    );
+
+    /* Eyes */
+
+    drawEllipse(
+        -11,
+        -105,
+        11,
+        14,
+        0,
+        "#fff"
+    );
+
+    drawEllipse(
+        11,
+        -105,
+        11,
+        14,
+        0,
+        "#fff"
+    );
+
+    drawCircle(
+        -5,
+        -103,
+        3,
+        "#000",
+        null
+    );
+
+    drawCircle(
+        5,
+        -103,
+        3,
+        "#000",
+        null
+    );
+
+    /* Nose */
+
+    drawCircle(
+        0,
+        -92,
+        8,
+        "#ff1744"
+    );
+
+    drawCircle(
+        -2,
+        -94,
+        2,
+        "#fff",
+        null
+    );
+
+    /* Mouth */
+
+    ctx.strokeStyle =
+        "#000";
+
+    ctx.lineWidth =
+        2.5;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        0,
+        -84
+    );
+
+    ctx.lineTo(
+        0,
+        -60
+    );
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.arc(
+        0,
+        -75,
+        25,
+        .2,
+        Math.PI - .2
+    );
+
+    ctx.stroke();
+
+    /* Whiskers */
+
+    const whiskers = [
+
+        [-10,-85,-36,-92],
+        [-10,-80,-38,-80],
+        [-10,-75,-36,-68],
+
+        [10,-85,36,-92],
+        [10,-80,38,-80],
+        [10,-75,36,-68]
+
+    ];
+
+    whiskers.forEach(
+        w => {
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+                w[0],
+                w[1]
+            );
+
+            ctx.lineTo(
+                w[2],
+                w[3]
+            );
+
+            ctx.stroke();
+        }
+    );
+
+    /* Collar */
+
+    ctx.fillStyle =
+        "#ff1744";
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        -35,
+        -52,
+        70,
+        8,
+        4
+    );
+
+    ctx.fill();
+
+    ctx.stroke();
+
+    /* Bell */
+
+    drawCircle(
+        0,
+        -42,
+        9,
+        "#ffea00"
+    );
+
+    drawCircle(
+        0,
+        -40,
+        2,
+        "#000",
+        null
+    );
+
+    ctx.restore();
+}
+
+/* =========================
+   DORAMI
+========================= */
+
+function drawDorami(
+    x,
+    y,
+    legOffset = 0,
+    armsUp = false
+){
+
+    const bob =
+        Math.sin(
+            performance.now() / 250 + 1
+        ) * 3;
+
+    ctx.save();
+
+    ctx.translate(
+        x,
+        y + bob
+    );
+
+    /* Body */
+
+    drawCircle(
+        0,
+        -20,
+        45,
+        "#ffcc00"
+    );
+
+    drawEllipse(
+        0,
+        -15,
+        34,
+        30,
+        0,
+        "#fff"
+    );
+
+    /* Feet */
+
+    drawEllipse(
+        -20 + legOffset,
+        28,
+        16,
+        9,
+        0,
+        "#fff"
+    );
+
+    drawEllipse(
+        20 - legOffset,
+        28,
+        16,
+        9,
+        0,
+        "#fff"
+    );
+
+    /* Arms */
+
+    if(armsUp){
+
+        drawEllipse(
+            -40,
+            -40,
+            8,
+            21,
+            -.8,
+            "#ffcc00"
+        );
+
+        drawCircle(
+            -50,
+            -55,
+            10,
+            "#fff"
+        );
+
+        drawEllipse(
+            40,
+            -40,
+            8,
+            21,
+            .8,
+            "#ffcc00"
+        );
+
+        drawCircle(
+            50,
+            -55,
+            10,
+            "#fff"
+        );
+    }
+
+    else{
+
+        drawEllipse(
+            -42,
+            -20,
+            8,
+            18,
+            .4,
+            "#ffcc00"
+        );
+
+        drawCircle(
+            -48,
+            -10,
+            10,
+            "#fff"
+        );
+
+        drawEllipse(
+            42,
+            -20,
+            8,
+            18,
+            -.4,
+            "#ffcc00"
+        );
+
+        drawCircle(
+            48,
+            -10,
+            10,
+            "#fff"
+        );
+    }
+
+    /* Head */
+
+    drawCircle(
+        0,
+        -80,
+        48,
+        "#ffcc00"
+    );
+
+    drawEllipse(
+        0,
+        -72,
+        40,
+        34,
+        0,
+        "#fff"
+    );
+
+    /* Bow */
+
+    drawEllipse(
+        -25,
+        -125,
+        16,
+        22,
+        -.5,
+        "#ff1744"
+    );
+
+    drawEllipse(
+        25,
+        -125,
+        16,
+        22,
+        .5,
+        "#ff1744"
+    );
+
+    drawCircle(
+        0,
+        -120,
+        8,
+        "#ff1744"
+    );
+
+    /* Eyes */
+
+    drawEllipse(
+        -11,
+        -95,
+        10,
+        13,
+        0,
+        "#fff"
+    );
+
+    drawEllipse(
+        11,
+        -95,
+        10,
+        13,
+        0,
+        "#fff"
+    );
+
+    drawCircle(
+        -5,
+        -93,
+        3,
+        "#000",
+        null
+    );
+
+    drawCircle(
+        5,
+        -93,
+        3,
+        "#000",
+        null
+    );
+
+    /* Nose */
+
+    drawCircle(
+        0,
+        -84,
+        6,
+        "#ff4081"
+    );
+
+    /* Mouth */
+
+    ctx.strokeStyle =
+        "#000";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        0,
+        -78
+    );
+
+    ctx.lineTo(
+        0,
+        -60
+    );
+
+    ctx.stroke();
+
+    ctx.beginPath();
+
+    ctx.arc(
+        0,
+        -70,
+        20,
+        .2,
+        Math.PI - .2
+    );
+
+    ctx.stroke();
+
+    /* Collar */
+
+    ctx.fillStyle =
+        "#00a2e8";
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        -30,
+        -50,
+        60,
+        7,
+        3
+    );
+
+    ctx.fill();
+
+    ctx.stroke();
+
+    drawCircle(
+        0,
+        -40,
+        8,
+        "#ffea00"
+    );
+
+    ctx.restore();
+}
+
+/* =========================
+   FIREWORK PARTICLES
+========================= */
+
+const fireworks = [];
+
+class Particle{
+
+    constructor(
+        x,
+        y,
+        color,
+        rocket = true
+    ){
+
+        this.x = x;
+        this.y = y;
+
+        this.color =
+            color;
+
+        this.rocket =
+            rocket;
+
+        this.alpha = 1;
+
+        this.radius =
+            rocket
+            ? 3
+            : Math.random() * 3 + 1.5;
+
+        if(rocket){
+
+            this.vx =
+                (Math.random() - .5) * 2;
+
+            this.vy =
+                -Math.random() * 7 - 6;
+
+            this.friction =
+                .98;
+        }
+
+        else{
+
+            this.vx =
+                (Math.random() - .5) * 10;
+
+            this.vy =
+                (Math.random() - .5) * 10;
+
+            this.friction =
+                .95;
+        }
+    }
+
+    update(){
+
+        this.vx *=
+            this.friction;
+
+        this.vy *=
+            this.friction;
+
+        this.x +=
+            this.vx;
+
+        this.y +=
+            this.vy;
+
+        if(this.rocket){
+
+            if(this.vy > -2){
+
+                this.alpha = 0;
+
+                createBurst(
+                    this.x,
+                    this.y,
+                    this.color
+                );
+            }
+        }
+
+        else{
+
+            this.alpha -=
+                .02;
+        }
+    }
+
+    draw(){
+
+        ctx.save();
+
+        ctx.globalAlpha =
+            Math.max(
+                0,
+                this.alpha
+            );
+
+        ctx.shadowBlur =
+            12;
+
+        ctx.shadowColor =
+            this.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            this.x,
+            this.y,
+            this.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            this.color;
+
+        ctx.fill();
+
+        ctx.restore();
+    }
+}
+
+function createRocket(){
+
+    const colors = [
+
+        "#ff1744",
+        "#00e676",
+        "#ffea00",
+        "#29b6f6",
+        "#ab47bc",
+        "#ff75a0"
+
+    ];
+
+    const color =
+        colors[
+            Math.floor(
+                Math.random() *
+                colors.length
+            )
+        ];
+
+    const side =
+        Math.random() > .5
+        ? -1
+        : 1;
+
+    fireworks.push(
+
+        new Particle(
+
+            centerPos +
+            side *
+            Math.min(
+                120,
+                width * .18
+            ),
+
+            centerY - 55,
+
+            color,
+
+            true
+        )
+    );
+}
+
+function createBurst(
+    x,
+    y,
+    color
+){
+
+    for(
+        let i = 0;
+        i < 30;
+        i++
+    ){
+
+        fireworks.push(
+
+            new Particle(
+                x,
+                y,
+                color,
+                false
+            )
+        );
+    }
+}
+
+function updateFireworks(){
+
+    if(
+        Math.random() < .06
+    ){
+
+        createRocket();
+    }
+
+    for(
+        let i =
+            fireworks.length - 1;
+
+        i >= 0;
+
+        i--
+    ){
+
+        const particle =
+            fireworks[i];
+
+        particle.update();
+
+        particle.draw();
+
+        if(
+            particle.alpha <= 0
+        ){
+
+            fireworks.splice(
+                i,
+                1
+            );
+        }
+    }
+}
+
+/* =========================
+   BHANGRA
+========================= */
+
+function drawBhangra(){
+
+    bhangraTimer++;
+
+    const jump1 =
+        Math.abs(
+            Math.sin(
+                bhangraTimer * .13
+            )
+        ) * 22;
+
+    const jump2 =
+        Math.abs(
+            Math.sin(
+                bhangraTimer * .13 +
+                Math.PI
+            )
+        ) * 22;
+
+    const spacing =
+        Math.min(
+            120,
+            width * .2
+        );
+
+    /* Doraemon */
+
+    ctx.save();
+
+    ctx.translate(
+        centerPos - spacing,
+        centerY - jump1
+    );
+
+    ctx.rotate(
+        Math.sin(
+            bhangraTimer * .13
+        ) * .10
+    );
+
+    drawDoraemon(
+        0,
+        0,
+        Math.sin(
+            bhangraTimer * .2
+        ) * 6,
+        false,
+        false,
+        true
+    );
+
+    ctx.restore();
+
+    /* Dorami */
+
+    ctx.save();
+
+    ctx.translate(
+        centerPos + spacing,
+        centerY - jump2
+    );
+
+    ctx.rotate(
+        -Math.sin(
+            bhangraTimer * .13
+        ) * .10
+    );
+
+    drawDorami(
+        0,
+        0,
+        Math.sin(
+            bhangraTimer * .2
+        ) * 6,
+        true
+    );
+
+    ctx.restore();
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+const noBtn =
+    document.getElementById(
+        "noBtn"
+    );
+
+const yesBtn =
+    document.getElementById(
+        "yesBtn"
+    );
+
+function moveNoButton(){
+
+    const padding = 12;
+
+    const buttonWidth =
+        noBtn.offsetWidth;
+
+    const buttonHeight =
+        noBtn.offsetHeight;
+
+    const maxX =
+        Math.max(
+            padding,
+            window.innerWidth -
+            buttonWidth -
+            padding
+        );
+
+    const maxY =
+        Math.max(
+            padding,
+            window.innerHeight -
+            buttonHeight -
+            padding
+        );
+
+    const x =
+        padding +
+        Math.random() *
+        Math.max(
+            0,
+            maxX - padding
+        );
+
+    const y =
+        padding +
+        Math.random() *
+        Math.max(
+            0,
+            maxY - padding
+        );
+
+    noBtn.style.right =
+        "auto";
+
+    noBtn.style.left =
+        x + "px";
+
+    noBtn.style.top =
+        y + "px";
+
+    noBtn.style.transform =
+        `rotate(${Math.random()*20-10}deg) scale(1.05)`;
+}
+
+/* Desktop */
+
+noBtn.addEventListener(
+    "mouseenter",
+    moveNoButton
+);
+
+/* Mobile */
+
+noBtn.addEventListener(
+    "touchstart",
+    function(event){
+
+        event.preventDefault();
+
+        moveNoButton();
+    },
+    {
+        passive:false
+    }
+);
+
+noBtn.addEventListener(
+    "click",
+    moveNoButton
+);
+
+/* =========================
+   YES BUTTON
+========================= */
+
+yesBtn.addEventListener(
+    "click",
+    forgiveMe
+);
+
+function forgiveMe(){
+
+    const board =
+        document.getElementById(
+            "cardContainer"
+        );
+
+    board.classList.remove(
+        "visible"
+    );
+
+    noBtn.style.display =
+        "none";
+
+    setTimeout(
+        () => {
+
+            board.style.display =
+                "none";
+
+            dX =
+                centerPos;
+
+            doramiX =
+                width + 120;
+
+            state =
+                "CELEB_WALK";
+
+        },
+        500
+    );
+}
+
+/* =========================
+   FINAL SCREEN
+========================= */
+
+function showFinalScreen(){
+
+    const overlay =
+        document.getElementById(
+            "successOverlay"
+        );
+
+    overlay.style.display =
+        "flex";
+
+    requestAnimationFrame(
+        () => {
+
+            overlay.style.opacity =
+                "1";
+        }
+    );
+}
+
+/* =========================
+   MAIN ANIMATION
+========================= */
+
+function render(){
+
+    ctx.clearRect(
+        0,
+        0,
+        width,
+        height
+    );
+
+    /* WALK */
+
+    if(
+        state === "WALKING"
+    ){
+
+        dX +=
+            Math.max(
+                1.8,
+                width / 700
+            );
+
+        walkFrame +=
+            .12;
+
+        drawDoraemon(
+            dX,
+            centerY,
+            Math.sin(
+                walkFrame
+            ) * 6
+        );
+
+        if(
+            dX >= centerPos
+        ){
+
+            dX =
+                centerPos;
+
+            state =
+                "WAVING";
+        }
+    }
+
+    /* WAVE */
+
+    else if(
+        state === "WAVING"
+    ){
+
+        waveFrame +=
+            .08;
+
+        drawDoraemon(
+            centerPos,
+            centerY,
+            0,
+            true
+        );
+
+        if(
+            waveFrame > 6
+        ){
+
+            state =
+                "POCKET";
+        }
+    }
+
+    /* POCKET */
+
+    else if(
+        state === "POCKET"
+    ){
+
+        pocketFrame +=
+            .05;
+
+        drawDoraemon(
+            centerPos,
+            centerY,
+            0,
+            false,
+            true
+        );
+
+        if(
+            pocketFrame > 3
+        ){
+
+            state =
+                "BOARD";
+
+            const board =
+                document.getElementById(
+                    "cardContainer"
+                );
+
+            board.classList.add(
+                "visible"
+            );
+
+            setTimeout(
+                positionNoButton,
+                800
+            );
+        }
+    }
+
+    /* BOARD */
+
+    else if(
+        state === "BOARD"
+    ){
+
+        drawDoraemon(
+            centerPos,
+            centerY,
+            0,
+            false,
+            false,
+            true
+        );
+    }
+
+    /* DORAMI ENTERS */
+
+    else if(
+        state === "CELEB_WALK"
+    ){
+
+        const spacing =
+            Math.min(
+                120,
+                width * .2
+            );
+
+        const dTarget =
+            centerPos - spacing;
+
+        const doramiTarget =
+            centerPos + spacing;
+
+        walkFrame +=
+            .15;
+
+        if(
+            dX > dTarget
+        ){
+
+            dX -= 2.2;
+        }
+
+        if(
+            doramiX >
+            doramiTarget
+        ){
+
+            doramiX -=
+                Math.max(
+                    2.5,
+                    width / 600
+                );
+        }
+
+        drawDoraemon(
+            dX,
+            centerY,
+            Math.sin(
+                walkFrame
+            ) * 6
+        );
+
+        drawDorami(
+            doramiX,
+            centerY,
+            Math.sin(
+                walkFrame +
+                Math.PI
+            ) * 6
+        );
+
+        if(
+            dX <= dTarget &&
+            doramiX <= doramiTarget
+        ){
+
+            fireworkTimer =
+                0;
+
+            state =
+                "FIREWORKS";
+        }
+    }
+
+    /* FIREWORKS */
+
+    else if(
+        state === "FIREWORKS"
+    ){
+
+        fireworkTimer++;
+
+        const spacing =
+            Math.min(
+                120,
+                width * .2
+            );
+
+        drawDoraemon(
+            centerPos - spacing,
+            centerY,
+            0,
+            false,
+            false,
+            true
+        );
+
+        drawDorami(
+            centerPos + spacing,
+            centerY,
+            0,
+            true
+        );
+
+        updateFireworks();
+
+        if(
+            fireworkTimer > 180
+        ){
+
+            bhangraTimer =
+                0;
+
+            state =
+                "BHANGRA";
+        }
+    }
+
+    /* BHANGRA */
+
+    else if(
+        state === "BHANGRA"
+    ){
+
+        drawBhangra();
+
+        updateFireworks();
+
+        if(
+            bhangraTimer > 210
+        ){
+
+            state =
+                "FINAL";
+
+            showFinalScreen();
+        }
+    }
+
+    /* FINAL */
+
+    else if(
+        state === "FINAL"
+    ){
+
+        updateFireworks();
+    }
+
+    requestAnimationFrame(
+        render
+    );
+}
+
+/* =========================
+   POSITION NO BESIDE YES
+========================= */
+
+function positionNoButton(){
+
+    const rect =
+        yesBtn.getBoundingClientRect();
+
+    let left =
+        rect.right + 18;
+
+    let top =
+        rect.top;
+
+    if(
+        left +
+        noBtn.offsetWidth >
+        window.innerWidth - 10
+    ){
+
+        left =
+            Math.max(
+                10,
+                rect.left -
+                noBtn.offsetWidth -
+                15
+            );
+    }
+
+    top =
+        Math.min(
+            top,
+            window.innerHeight -
+            noBtn.offsetHeight -
+            10
+        );
+
+    top =
+        Math.max(
+            10,
+            top
+        );
+
+    noBtn.style.left =
+        left + "px";
+
+    noBtn.style.top =
+        top + "px";
+}
+
+/* =========================
+   START
+========================= */
+
+render();
+
+</script>
+
+</body>
+</html>
