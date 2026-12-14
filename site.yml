@@ -1,0 +1,68 @@
+
+---
+- name: Configure Nagios Monitoring Server
+  hosts: nagios
+  become: yes
+
+  tasks:
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+
+    - name: Install Nagios
+      apt:
+        name:
+          - nagios4
+          - nagios4-cgi
+          - nagios-plugins
+        state: present
+
+    - name: Ensure Nagios service is running
+      service:
+        name: nagios4
+        state: started
+        enabled: yes
+
+- name: Configure Web Server
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+    
+- name: Configure Web Server Monitoring in Nagios
+  hosts: nagios
+  become: yes
+
+  tasks:
+    - name: Copy Web Server Nagios configuration
+      copy:
+        src: ../nagios/webserver.cfg
+        dest: /etc/nagios4/conf.d/webserver.cfg
+        owner: nagios
+        group: nagios
+        mode: '0644'
+
+    - name: Validate Nagios configuration
+      command: nagios4 -v /etc/nagios4/nagios.cfg
+      register: nagios_validation
+      changed_when: false
+
+    - name: Reload Nagios service
+      service:
+        name: nagios4
+        state: reloaded
+

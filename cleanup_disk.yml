@@ -1,0 +1,22 @@
+- name: Safely clean package cache and temporary files
+  hosts: web
+  become: true
+  tasks:
+    - name: Clean apt cache
+      ansible.builtin.apt:
+        autoclean: true
+        autoremove: true
+
+    - name: Remove files in /tmp older than 7 days
+      ansible.builtin.find:
+        paths: /tmp
+        age: 7d
+        age_stamp: mtime
+        file_type: file
+      register: old_tmp_files
+
+    - name: Delete identified old temporary files
+      ansible.builtin.file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ old_tmp_files.files }}"

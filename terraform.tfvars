@@ -1,0 +1,5 @@
+aws_region       = "ap-south-1"
+project_name     = "infraguard"
+instance_type    = "t3.micro"
+ssh_allowed_cidr = "38.183.41.54/32"
+key_name         = "infraguard-key-2"
